@@ -111,7 +111,7 @@ Gratis y sin anuncios, igual que esta.
 <table>
 <tr>
 <td align="center" width="50%">
-<a href="https://alessio034.github.io/mitv-releases/"><img src="https://raw.githubusercontent.com/alessio034/mitv-releases/main/capturas/icono.svg" width="64" alt="Mi TV"></a><br>
+<a href="https://alessio034.github.io/mitv-releases/"><img src="https://alessio034.github.io/mitv-releases/capturas/icono.svg" width="64" alt="Mi TV"></a><br>
 <b><a href="https://alessio034.github.io/mitv-releases/">Mi TV</a></b><br>
 <sub>TV en vivo gratis, películas y series clásicas, y dónde ver tus series. Para Android, Android TV y Fire TV.</sub><br>
 <sub><a href="https://github.com/alessio034/mitv-releases/releases/latest/download/mitv.apk">Descargar APK</a> · <a href="https://alessio034.github.io/mitv-releases/">Página web</a></sub>
