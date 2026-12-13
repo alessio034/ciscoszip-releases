@@ -104,6 +104,29 @@ Incluye todo lo necesario para funcionar sin instalar nada más, también el mot
 
 ---
 
+## Otras apps del mismo autor
+
+Gratis y sin anuncios, igual que esta.
+
+<table>
+<tr>
+<td align="center" width="50%">
+<a href="https://alessio034.github.io/mitv-releases/"><img src="https://raw.githubusercontent.com/alessio034/mitv-releases/main/capturas/icono.svg" width="64" alt="Mi TV"></a><br>
+<b><a href="https://alessio034.github.io/mitv-releases/">Mi TV</a></b><br>
+<sub>TV en vivo gratis, películas y series clásicas, y dónde ver tus series. Para Android, Android TV y Fire TV.</sub><br>
+<sub><a href="https://github.com/alessio034/mitv-releases/releases/latest/download/mitv.apk">Descargar APK</a> · <a href="https://alessio034.github.io/mitv-releases/">Página web</a></sub>
+</td>
+<td align="center" width="50%">
+<a href="https://github.com/alessio034/pdf-lite-releases"><img src="https://raw.githubusercontent.com/alessio034/pdf-lite-releases/main/capturas/logo.svg" width="64" alt="PDF Lite"></a><br>
+<b><a href="https://github.com/alessio034/pdf-lite-releases">PDF Lite</a></b><br>
+<sub>Visor y herramientas de PDF para Windows: comentar, firmar, convertir, organizar e imprimir.</sub><br>
+<sub><a href="https://github.com/alessio034/pdf-lite-releases/releases/latest/download/PDFLiteSetup.exe">Descargar para Windows</a> · <a href="https://github.com/alessio034/pdf-lite-releases">Ver en GitHub</a></sub>
+</td>
+</tr>
+</table>
+
+---
+
 ## Créditos
 
 - Motor de compresión: **[7-Zip](https://www.7-zip.org)** de Igor Pavlov (licencia GNU LGPL + restricción unRAR).
