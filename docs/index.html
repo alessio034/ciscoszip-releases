@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CiscosZip — compresor gratis para Windows</title>
+<meta name="description" content="CiscosZip abre, extrae y crea ZIP, RAR, 7Z, TAR, GZ, ISO y más de 20 formatos en Windows. Gratis, sin anuncios y en español.">
+<meta property="og:title" content="CiscosZip — compresor gratis para Windows">
+<meta property="og:description" content="Abre, extrae y crea ZIP, RAR, 7Z y más. Sin anuncios y en español.">
+<meta property="og:image" content="https://alessio034.github.io/ciscoszip-releases/capturas/encabezado.png">
+<link rel="icon" href="capturas/icono.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #0c1424; --bg2: #111b30; --card: #16223b; --line: #243453;
+    --text: #e8eefc; --muted: #9fb0d0; --teal: #14b8a6; --indigo: #4f46e5; --amber: #f5b301;
+    --grad: linear-gradient(135deg, var(--teal), var(--indigo));
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: #7dd3c8; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  /* Barra */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(12,20,36,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 22px; height: 62px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--text); text-decoration: none; }
+  .logo img { width: 32px; height: 32px; }
+  nav .links { margin-left: auto; display: flex; gap: 20px; }
+  nav .links a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav .links a:hover { color: var(--text); }
+  @media (max-width: 720px) { nav .links { display: none; } }
+
+  /* Portada */
+  header.hero { position: relative; overflow: hidden; padding: 78px 0 64px;
+    background: radial-gradient(900px 500px at 10% 0%, rgba(20,184,166,.28), transparent 60%),
+                radial-gradient(800px 500px at 100% 100%, rgba(79,70,229,.35), transparent 60%); }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1.2fr; gap: 44px; align-items: center; }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: clamp(38px, 5vw, 58px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -1px; }
+  .hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 19px; color: #c9d6f2; margin: 0 0 26px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 12px; font-weight: 600; font-size: 17px; text-decoration: none; border: 0; cursor: pointer; }
+  .btn.primary { background: var(--grad); color: #fff; box-shadow: 0 10px 30px rgba(79,70,229,.45); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.ghost { color: var(--text); border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  #ver { margin-top: 14px; color: var(--muted); font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .chips span { font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chips span.on { background: var(--amber); color: #2a1f00; border-color: var(--amber); font-weight: 600; }
+  .shots { position: relative; }
+  .shots img { width: 100%; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0,0,0,.55); display: block; }
+  .shots img.over { position: absolute; width: 58%; right: -18px; bottom: -34px; }
+  @media (max-width: 900px) { .shots img.over { display: none; } }
+
+  /* Secciones */
+  section { padding: 76px 0; }
+  section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-size: 34px; margin: 0 0 10px; letter-spacing: -.5px; }
+  .sub { color: var(--muted); margin: 0 0 38px; font-size: 17px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card .ic { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; font-size: 22px; background: rgba(20,184,166,.14); margin-bottom: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 900px) { .gallery { grid-template-columns: 1fr; } }
+  figure { margin: 0; }
+  figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; cursor: zoom-in; transition: transform .2s; }
+  figure img:hover { transform: translateY(-3px); }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; text-align: center; }
+  .gallery .wide { grid-column: span 3; }
+  @media (max-width: 900px) { .gallery .wide { grid-column: auto; } }
+  .gallery .wide { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .gallery .wide { grid-template-columns: 1fr; } }
+
+  .menu-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; }
+  @media (max-width: 900px) { .menu-demo { grid-template-columns: 1fr; } }
+  .ctx { background: #2b2b2b; color: #f3f3f3; border-radius: 10px; padding: 6px; width: 290px; font-size: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.5); border: 1px solid #3c3c3c; }
+  .ctx div { padding: 7px 12px; border-radius: 6px; display: flex; gap: 10px; align-items: center; }
+  .ctx div.sel { background: #3d3d3d; }
+  .ctx hr { border: 0; border-top: 1px solid #444; margin: 4px 6px; }
+  .ctx img { width: 16px; height: 16px; }
+  .ctx-wrap { display: flex; gap: 6px; align-items: flex-start; justify-content: center; }
+  .ctx.sub { margin-top: 128px; }
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { padding: 8px 0 8px 34px; position: relative; color: #c9d6f2; }
+  ul.check li::before { content: "✓"; position: absolute; left: 0; top: 7px; width: 22px; height: 22px; border-radius: 50%; background: rgba(20,184,166,.18); color: var(--teal); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .step { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 22px 70px; position: relative; }
+  .step::before { content: counter(s); position: absolute; left: 20px; top: 20px; width: 34px; height: 34px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; font-weight: 700; }
+  .step h3 { margin: 0 0 4px; font-size: 17px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  .note { margin-top: 22px; padding: 14px 18px; border-left: 4px solid var(--amber); background: rgba(245,179,1,.08); border-radius: 8px; color: #e9dcb4; font-size: 15px; }
+
+  .news { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .news .tag { display: inline-block; background: var(--grad); padding: 2px 12px; border-radius: 999px; font-weight: 700; font-size: 14px; margin-right: 10px; }
+  .news pre { white-space: pre-wrap; font-family: inherit; color: #c9d6f2; margin: 14px 0 0; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  footer { padding: 46px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 26px; }
+  @media (max-width: 800px) { footer .wrap { grid-template-columns: 1fr; } }
+  footer h4 { color: var(--text); margin: 0 0 8px; }
+  footer a { display: block; color: var(--muted); text-decoration: none; margin: 3px 0; }
+  footer a:hover { color: var(--text); }
+
+  #zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; place-items: center; z-index: 50; cursor: zoom-out; padding: 30px; }
+  #zoom img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#"><img src="capturas/icono.svg" alt="">CiscosZip</a>
+    <div class="links">
+      <a href="#funciones">Funciones</a>
+      <a href="#capturas">Capturas</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#preguntas">Preguntas</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Tus archivos comprimidos, <span>sin complicaciones</span></h1>
+      <p class="lead">CiscosZip abre, extrae y crea ZIP, RAR, 7Z y más de 20 formatos en Windows.
+        Rápido, gratis, sin anuncios y en español.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/alessio034/ciscoszip-releases/releases/latest/download/CiscosZipSetup.exe">⬇ Descargar para Windows</a>
+        <a class="btn ghost" href="#funciones">Ver qué tiene</a>
+      </div>
+      <div id="ver">Windows 10 y 11 (64 bits) · gratis</div>
+      <div class="chips"><span class="on">ZIP</span><span>RAR</span><span>7Z</span><span>TAR</span><span>GZ</span><span>XZ</span><span>ZST</span><span>CAB</span><span>ISO</span><span>+ 17 más</span></div>
+    </div>
+    <div class="shots">
+      <img src="capturas/archivo.png" alt="CiscosZip con un archivo ZIP abierto">
+      <img class="over" src="capturas/oscuro.png" alt="CiscosZip en modo oscuro">
+    </div>
+  </div>
+</header>
+
+<section id="funciones" class="alt">
+  <div class="wrap">
+    <h2>Todo lo que tiene</h2>
+    <p class="sub">Lo que necesitas de un compresor, sin ventanas de "compra la versión Pro".</p>
+    <div class="grid">
+      <div class="card"><div class="ic">📂</div><h3>Abre de todo</h3><p>ZIP, RAR, 7Z, TAR, GZ, BZ2, XZ, ZST, CAB, ISO, WIM, EGG, ALZ… y los .tar.gz se abren en un paso.</p></div>
+      <div class="card"><div class="ic">⚡</div><h3>Extracción inteligente</h3><p>Si trae una carpeta no crea otra encima; si trae archivos sueltos, los ordena en una carpeta con su nombre.</p></div>
+      <div class="card"><div class="ic">🗜️</div><h3>Comprime a tu gusto</h3><p>ZIP, 7Z, TAR, GZ, XZ o ZST, con nivel de compresión, contraseña y división en partes.</p></div>
+      <div class="card"><div class="ic">✏️</div><h3>Edita sin descomprimir</h3><p>Añade, elimina o renombra dentro del ZIP. Abre un documento, guárdalo y queda actualizado adentro.</p></div>
+      <div class="card"><div class="ic">🧩</div><h3>Archivos divididos</h3><p>.001, .part1.rar, .z01… abre cualquier parte y CiscosZip empieza por la primera.</p></div>
+      <div class="card"><div class="ic">🈳</div><h3>Nombres que sí se leen</h3><p>Los ZIP viejos con nombres en japonés, chino, ruso o de DOS se muestran bien, sin "____".</p></div>
+      <div class="card"><div class="ic">🔑</div><h3>Contraseñas</h3><p>Protege tus archivos y, si olvidaste la clave de uno tuyo, intenta recuperarla.</p></div>
+      <div class="card"><div class="ic">🔄</div><h3>Se actualiza sola</h3><p>Cuando sale una versión nueva te avisa y se instala sin que tengas que buscarla.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="explorador">
+  <div class="wrap menu-demo">
+    <div>
+      <h2>Desde el clic derecho</h2>
+      <p class="sub">Sin abrir el programa: un submenú CiscosZip en el Explorador de Windows.</p>
+      <ul class="check">
+        <li><b>Extraer aquí</b> o <b>en una carpeta con su nombre</b>, con un clic.</li>
+        <li><b>Comprimir en .zip</b> o <b>.7z</b> cualquier archivo o carpeta.</li>
+        <li>Con <b>varios seleccionados</b> hace un solo comprimido.</li>
+        <li>Una ventanita muestra el avance y se cierra sola al terminar.</li>
+      </ul>
+    </div>
+    <div class="ctx-wrap" aria-hidden="true">
+      <div class="ctx">
+        <div>Abrir</div>
+        <div>Abrir con</div>
+        <hr>
+        <div class="sel"><img src="capturas/icono.svg" alt="">CiscosZip&nbsp;&nbsp;›</div>
+        <hr>
+        <div>Copiar como ruta de acceso</div>
+        <div>Propiedades</div>
+      </div>
+      <div class="ctx sub">
+        <div><img src="capturas/icono.svg" alt="">Abrir con CiscosZip</div>
+        <hr>
+        <div class="sel">Extraer aquí</div>
+        <div>Extraer en una carpeta con su nombre</div>
+        <div>Extraer en…</div>
+        <div>Comprobar el archivo</div>
+        <hr>
+        <div>Comprimir en .zip</div>
+        <div>Comprimir en .7z</div>
+        <div>Comprimir con opciones…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="capturas" class="alt">
+  <div class="wrap">
+    <h2>Así se ve</h2>
+    <p class="sub">Haz clic en una imagen para verla grande.</p>
+    <div class="gallery">
+      <div class="wide">
+        <figure><img src="capturas/inicio.png" alt="Pantalla de inicio con los recientes"><figcaption>Inicio con tus archivos recientes</figcaption></figure>
+        <figure><img src="capturas/archivo.png" alt="Un archivo abierto"><figcaption>Árbol de carpetas, búsqueda y columnas</figcaption></figure>
+      </div>
+      <figure><img src="capturas/comprimir.png" alt="Nuevo archivo comprimido"><figcaption>Comprimir con contraseña y en partes</figcaption></figure>
+      <figure><img src="capturas/extraer.png" alt="Extraer"><figcaption>Extraer donde quieras</figcaption></figure>
+      <figure><img src="capturas/clave.png" alt="Pide la contraseña"><figcaption>Archivos con contraseña</figcaption></figure>
+      <div class="wide">
+        <figure><img src="capturas/formatos.png" alt="Elegir los formatos"><figcaption>Elige qué formatos abre, con un OK</figcaption></figure>
+        <figure><img src="capturas/oscuro.png" alt="Modo oscuro"><figcaption>Modo oscuro</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="wrap">
+    <h2>Cómo instalarlo</h2>
+    <p class="sub">Un minuto y listo. No pide permiso de administrador.</p>
+    <div class="steps">
+      <div class="step"><h3>Descarga</h3><p><a href="https://github.com/alessio034/ciscoszip-releases/releases/latest/download/CiscosZipSetup.exe">CiscosZipSetup.exe</a> — siempre la última versión.</p></div>
+      <div class="step"><h3>Ábrelo</h3><p>Se instala solo y crea los accesos en el escritorio y en el menú Inicio.</p></div>
+      <div class="step"><h3>Elige formatos</h3><p>La primera vez te pregunta qué formatos abrir con CiscosZip: marca y dale OK.</p></div>
+    </div>
+    <div class="note"><b>¿Windows dice "Windows protegió su PC"?</b> Pasa con los programas nuevos que aún no tienen firma comercial:
+      pulsa <b>Más información → Ejecutar de todas formas</b>.</div>
+  </div>
+</section>
+
+<section id="novedades" class="alt">
+  <div class="wrap">
+    <h2>Novedades</h2>
+    <div class="news">
+      <span class="tag" id="newsTag">v1.0.0</span><span id="newsDate" style="color:var(--muted)"></span>
+      <pre id="newsBody">Primera versión.</pre>
+      <p style="margin:14px 0 0"><a href="https://github.com/alessio034/ciscoszip-releases/releases">Ver todas las versiones →</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <p class="sub">&nbsp;</p>
+    <details><summary>¿Es gratis?</summary><p>Sí, gratis y sin anuncios.</p></details>
+    <details><summary>¿Por qué algunos formatos tienen una ⓦ al elegirlos?</summary>
+      <p>Son los que Windows 11 ya abre por su cuenta (zip, rar, 7z, tar, gz…). Windows no deja que ningún programa se ponga solo como
+        predeterminado de esos formatos. La primera vez que abras uno, Windows pregunta con qué abrirlo: elige <b>CiscosZip</b> y <b>Siempre</b>,
+        y no vuelve a preguntar.</p></details>
+    <details><summary>¿Puedo cambiar los formatos después?</summary><p>Sí, en <b>Herramientas › Programa predeterminado</b>.</p></details>
+    <details><summary>¿Cómo lo desinstalo?</summary>
+      <p>En <b>Configuración › Aplicaciones › Aplicaciones instaladas › CiscosZip › Desinstalar</b>. CiscosZip quita también sus formatos
+        y su menú del clic derecho: Windows queda como estaba.</p></details>
+    <details><summary>¿Por qué el instalador pesa tanto?</summary><p>Trae todo lo necesario para funcionar sin instalar nada más, incluido el motor de compresión.</p></details>
+    <details><summary>¿Funciona en Windows 7 u 8?</summary><p>No, necesita Windows 10 u 11 de 64 bits.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#"><img src="capturas/icono.svg" alt="">CiscosZip</a>
+      <p style="margin:10px 0 0">Compresor gratis para Windows.</p>
+    </div>
+    <div>
+      <h4>Enlaces</h4>
+      <a href="https://github.com/alessio034/ciscoszip-releases/releases/latest/download/CiscosZipSetup.exe">Descargar</a>
+      <a href="https://github.com/alessio034/ciscoszip-releases/releases">Versiones</a>
+      <a href="https://github.com/alessio034/ciscoszip-releases">GitHub</a>
+    </div>
+    <div>
+      <h4>Créditos</h4>
+      <p style="margin:0">Motor de compresión: <a style="display:inline" href="https://www.7-zip.org">7-Zip</a> de Igor Pavlov
+        (licencia GNU LGPL + restricción unRAR). Hecho con <a style="display:inline" href="https://www.electronjs.org">Electron</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="zoom"><img alt=""></div>
+
+<script>
+  // Ver capturas en grande
+  const zoom = document.getElementById('zoom');
+  document.querySelectorAll('figure img').forEach((img) => img.addEventListener('click', () => {
+    zoom.querySelector('img').src = img.src; zoom.style.display = 'grid';
+  }));
+  zoom.addEventListener('click', () => (zoom.style.display = 'none'));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && (zoom.style.display = 'none'));
+
+  // Última versión desde GitHub (si falla, la página queda con el texto fijo)
+  fetch('https://api.github.com/repos/alessio034/ciscoszip-releases/releases/latest')
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((rel) => {
+      const fecha = new Date(rel.published_at).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' });
+      const exe = (rel.assets || []).find((a) => a.name === 'CiscosZipSetup.exe');
+      const mb = exe ? ' · ' + Math.round(exe.size / 1048576) + ' MB' : '';
+      const ver = document.getElementById('ver');
+      ver.textContent = '';
+      ver.append('Versión ', Object.assign(document.createElement('strong'), { textContent: rel.tag_name.replace(/^v/, '') }),
+        ' · ' + fecha + mb + ' · Windows 10 y 11 (64 bits)');
+      document.getElementById('newsTag').textContent = rel.tag_name;
+      document.getElementById('newsDate').textContent = fecha;
+      document.getElementById('newsBody').textContent = (rel.body || '').trim() || 'Mejoras y correcciones.';
+    })
+    .catch(() => { document.getElementById('novedades').style.display = 'none'; });
+</script>
+</body>
+</html>
