@@ -12,7 +12,7 @@
 <h3 align="center">
   <a href="https://github.com/alessio034/ciscoszip-releases/releases/latest/download/CiscosZipSetup.exe">⬇️ Descargar CiscosZip para Windows</a>
 </h3>
-<p align="center"><sub>Enlace fijo: siempre baja la última versión · <a href="https://github.com/alessio034/ciscoszip-releases/releases">ver todas las versiones</a> · 🌐 <a href="https://alessio034.github.io/ciscoszip-releases/">página web</a></sub></p>
+<p align="center"><sub>Enlace fijo: siempre baja la última versión · <a href="https://github.com/alessio034/ciscoszip-releases/releases">ver todas las versiones</a> · 🌐 <a href="https://alessio034.github.io/ciscoszip-releases/">página web</a> · Otras apps: <a href="https://alessio034.github.io/mitv-releases/">Mi TV</a> · <a href="https://alessio034.github.io/pdf-lite-releases/">PDF Lite</a></sub></p>
 
 **CiscosZip** es un compresor para Windows que abre, extrae y crea archivos comprimidos: ZIP, RAR, 7Z,
 TAR, GZ, XZ, ZST, ISO y más de 20 formatos. Se integra con el clic derecho del Explorador, entiende los
